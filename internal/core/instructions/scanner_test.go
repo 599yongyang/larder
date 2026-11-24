@@ -7,6 +7,29 @@ import (
 	"testing"
 )
 
+func TestScanFindsMiniMaxGlobalAgentsFile(t *testing.T) {
+	home := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(home, ".minimax"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(home, ".minimax", "AGENTS.md"), []byte("minimax rules"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	files := Scan(context.Background(), home, nil)
+	for _, file := range files {
+		if file.Agent == "MiniMax Code" {
+			if file.Scope != "global" {
+				t.Fatalf("scope = %q", file.Scope)
+			}
+			if file.Name != "AGENTS.md" {
+				t.Fatalf("name = %q", file.Name)
+			}
+			return
+		}
+	}
+	t.Fatalf("MiniMax Code global instruction not found: %+v", files)
+}
+
 func TestScanFindsProjectAndGlobalFiles(t *testing.T) {
 	home := t.TempDir()
 	project := t.TempDir()

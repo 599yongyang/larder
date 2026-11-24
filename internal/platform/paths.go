@@ -80,6 +80,7 @@ func (LocalPaths) DefaultRoots(home string) []RootSpec {
 		{ID: "global", Label: "Global skills", Path: filepath.Join(home, ".agents", "skills"), Kind: RootGlobal, Known: true},
 		{ID: "claude-code", Label: "Claude Code", LogicalAgent: "Claude Code", Path: filepath.Join(home, ".claude", "skills"), Kind: RootKnownAgent, Known: true},
 		{ID: "codex", Label: "Codex", LogicalAgent: "Codex", Path: filepath.Join(home, ".codex", "skills"), Kind: RootKnownAgent, Known: true, SharedSkills: true, ExtraPaths: []string{filepath.Join(home, ".codex", "skills", ".system"), filepath.Join(home, ".codex", "plugins", "cache")}},
+		{ID: "minimax", Label: "MiniMax Code", LogicalAgent: "MiniMax Code", Path: filepath.Join(home, ".minimax", "skills"), Kind: RootKnownAgent, Known: true},
 		{ID: "kiro", Label: "Kiro", LogicalAgent: "Kiro", Path: filepath.Join(home, ".kiro", "skills"), Kind: RootKnownAgent, Known: true},
 		{ID: "windsurf", Label: "Windsurf", LogicalAgent: "Windsurf", Path: filepath.Join(home, ".codeium", "windsurf", "skills"), Kind: RootKnownAgent, Known: true},
 		{ID: "cursor-legacy", Label: "Cursor (legacy)", LogicalAgent: "Cursor", Path: filepath.Join(home, ".cursor", "skills-cursor"), Kind: RootKnownAgent, Known: true},

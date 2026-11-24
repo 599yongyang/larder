@@ -45,6 +45,7 @@ func Scan(ctx context.Context, home string, projects []string) []model.Instructi
 		add(filepath.Join(home, ".claude", "CLAUDE.md"), "Claude Code", "global", "")
 		add(filepath.Join(home, ".codex", "AGENTS.md"), "Codex", "global", "")
 		add(filepath.Join(home, ".gemini", "GEMINI.md"), "Gemini CLI", "global", "")
+		add(filepath.Join(home, ".minimax", "AGENTS.md"), "MiniMax Code", "global", "")
 	}
 	for _, project := range projects {
 		project = strings.TrimSpace(project)
