@@ -67,6 +67,7 @@ func configs() []configSpec {
 		{label: "Continue", path: filepath.Join(h, ".continue", "config.json"), format: "json"},
 		{label: "OpenCode", path: filepath.Join(h, ".config", "opencode", "opencode.json"), format: "opencode"},
 		{label: "Codex", path: filepath.Join(h, ".codex", "config.toml"), format: "codex"},
+		{label: "MiniMax Code", path: filepath.Join(h, ".minimax", "mcp", "mcp.json"), format: "json"},
 		{label: "VS Code", path: filepath.Join(appSupport, "Code", "User", "mcp.json"), format: "json"},
 		{label: "VS Code Insiders", path: filepath.Join(appSupport, "Code - Insiders", "User", "mcp.json"), format: "json"},
 		{label: "Trae", path: filepath.Join(appSupport, "Trae", "User", "mcp.json"), format: "json"},

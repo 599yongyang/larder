@@ -43,6 +43,33 @@ func TestNodeVersionOrdering(t *testing.T) {
 	}
 }
 
+func TestDefaultRootsIncludesMiniMaxCode(t *testing.T) {
+	home := t.TempDir()
+	var found *RootSpec
+	for _, root := range (LocalPaths{}).DefaultRoots(home) {
+		if root.ID == "minimax" {
+			matched := root
+			found = &matched
+			break
+		}
+	}
+	if found == nil {
+		t.Fatal("minimax root missing from DefaultRoots")
+	}
+	if want := filepath.Join(home, ".minimax", "skills"); filepath.Clean(found.Path) != filepath.Clean(want) {
+		t.Fatalf("path = %q, want %q", found.Path, want)
+	}
+	if found.Label != "MiniMax Code" || found.LogicalAgent != "MiniMax Code" {
+		t.Fatalf("labels = %q / %q", found.Label, found.LogicalAgent)
+	}
+	if found.Kind != RootKnownAgent || !found.Known {
+		t.Fatalf("kind = %q known = %v", found.Kind, found.Known)
+	}
+	if found.SharedSkills {
+		t.Fatal("minimax root must not be marked as shared skills")
+	}
+}
+
 func TestExecutableEnvPrependsExecutableDir(t *testing.T) {
 	env := ExecutableEnv([]string{"HOME=/tmp", "PATH=/usr/bin"}, "/opt/node/bin/node")
 	var path string

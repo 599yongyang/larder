@@ -65,6 +65,46 @@ func TestScanDeduplicatesAcrossAgents(t *testing.T) {
 	}
 }
 
+func TestConfigsIncludesMiniMaxCode(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("USERPROFILE", home)
+	t.Setenv("HOME", home)
+	var spec *configSpec
+	for _, candidate := range configs() {
+		if candidate.label == "MiniMax Code" {
+			matched := candidate
+			spec = &matched
+			break
+		}
+	}
+	if spec == nil {
+		t.Fatal("MiniMax Code MCP config is not registered")
+	}
+	want := filepath.Join(home, ".minimax", "mcp", "mcp.json")
+	if filepath.Clean(spec.path) != filepath.Clean(want) {
+		t.Fatalf("path = %q, want %q", spec.path, want)
+	}
+	if spec.format != "json" {
+		t.Fatalf("format = %q", spec.format)
+	}
+	if err := os.MkdirAll(filepath.Dir(spec.path), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(spec.path, []byte(`{"mcpServers":{"demo":{"command":"npx","args":["-y","demo-mcp"]}}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	servers := scanConfigs(context.Background(), []configSpec{*spec})
+	if len(servers) != 1 {
+		t.Fatalf("servers = %#v", servers)
+	}
+	if servers[0].Name != "demo" {
+		t.Fatalf("name = %q", servers[0].Name)
+	}
+	if len(servers[0].Agents) != 1 || servers[0].Agents[0].Label != "MiniMax Code" {
+		t.Fatalf("agents = %#v", servers[0].Agents)
+	}
+}
+
 func TestProjectConfigsAreScoped(t *testing.T) {
 	project := t.TempDir()
 	if err := os.WriteFile(filepath.Join(project, ".mcp.json"), []byte(`{"mcpServers":{"project-only":{"command":"npx","args":["-y","demo"]}}}`), 0o600); err != nil {
